@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Our Journey Timeline</title>
+  <style>
+    .journey-section {
+      max-width: 1000px;
+      margin: auto;
+      padding: 30px;
+      font-family: Arial, sans-serif;
+    }
+
+    .journey-title {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .timeline {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      border-top: 3px solid #005792;
+      margin-bottom: 30px;
+      position: relative;
+      padding-top: 10px;
+    }
+
+    .year {
+      position: relative;
+      padding: 10px;
+      cursor: pointer;
+      color: #005792;
+      font-weight: bold;
+    }
+
+    .year::before {
+      content: '';
+      width: 14px;
+      height: 14px;
+      background-color: white;
+      border: 3px solid #005792;
+      border-radius: 50%;
+      position: absolute;
+      top: -23px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      transition: all 0.3s;
+    }
+
+    .year.active::before {
+      background-color: #ffa500;
+      border-color: #ffa500;
+    }
+
+    .content-box {
+      display: none;
+      animation: fadeIn 0.5s ease-in;
+    }
+
+    .content-box.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="journey-section">
+    <h2 class="journey-title">Our Journey</h2>
+
+    <div class="timeline">
+      <div class="year active" onclick="showYear('y2009')">2009</div>
+      <div class="year" onclick="showYear('y2012')">2012</div>
+      <div class="year" onclick="showYear('y2013')">2013</div>
+      <div class="year" onclick="showYear('y2017')">2017</div>
+      <div class="year" onclick="showYear('y2020')">2020</div>
+      <div class="year" onclick="showYear('y2024')">2024</div>
+    </div>
+
+    <div class="journey-content">
+      <div id="y2009" class="content-box show">
+        <h3>2009</h3>
+        <p>In 2009, Biome conducted an internal audit of Wipro’s corporate campus to understand water responsibility...</p>
+      </div>
+      <div id="y2012" class="content-box show">
+        <h3>2012</h3>
+        <p>In 2012, Biome conducted an internal audit of Wipro’s corporate campus to understand water responsibility...</p>
+      </div>
+      <div id="y2013" class="content-box">
+        <h3>2013</h3>
+        <p>Citizen groups visited various lakes with STPs and nature-based technologies...</p>
+      </div>
+      <div id="y2017" class="content-box">
+        <h3>2017</h3>
+        <p>The Urban Waters website was created for each city to tell its water story...</p>
+      </div>
+      <div id="y2020" class="content-box">
+        <h3>2020</h3>
+        <p>In Pune, ACWADAM began urban groundwater governance project, mapping springs and aquifers...</p>
+      </div>
+      <div id="y2024" class="content-box">
+        <h3>2024</h3>
+        <p>From 2024 onward, the focus moved to expanding place-based models in other geographies...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showYear(id) {
+      const years = document.querySelectorAll(".year");
+      const contents = document.querySelectorAll(".content-box");
+
+      years.forEach((y) => y.classList.remove("active"));
+      contents.forEach((c) => c.classList.remove("show"));
+
+      document.querySelector(`[onclick="showYear('${id}')"]`).classList.add("active");
+      document.getElementById(id).classList.add("show");
+    }
+  </script>
+<script>
+(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="4oQRI0fSFehiWCEJGDcNn";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>
+
+</body>
+</html>
+
+
